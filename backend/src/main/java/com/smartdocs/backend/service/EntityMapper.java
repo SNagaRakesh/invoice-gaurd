@@ -25,7 +25,7 @@ public class EntityMapper {
         invoice.setInvoiceNumber(request.invoiceNumber());
         invoice.setInvoiceDate(request.invoiceDate());
         invoice.setDueDate(request.dueDate());
-        invoice.setSubTotal(request.subtotal());
+        invoice.setSubtotal(request.subtotal());
         invoice.setTaxAmount(request.taxAmount());
         invoice.setTotalAmount(request.totalAmount());
         invoice.setCurrency(request.currency());
@@ -60,7 +60,7 @@ public class EntityMapper {
         item.setLineTotal(request.lineTotal());
 
         // Set the parent Invoice reference
-        item.setInvoiceId(invoice);
+        item.setInvoice(invoice);
 
         return item;
     }
@@ -79,7 +79,7 @@ public class EntityMapper {
                 invoice.getInvoiceNumber(),
                 invoice.getInvoiceDate(),
                 invoice.getDueDate(),
-                invoice.getSubTotal(),
+                invoice.getSubtotal(),
                 invoice.getTaxAmount(),
                 invoice.getTotalAmount(),
                 invoice.getCurrency(),

@@ -3,6 +3,7 @@ package com.smartdocs.backend.entities;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -20,10 +21,13 @@ public class Invoice {
 
     private LocalDateTime dueDate;
 
+    @Column(precision = 15, scale = 2)
     private BigDecimal subtotal;
 
+    @Column(precision = 15, scale = 2)
     private BigDecimal taxAmount;
 
+    @Column(precision = 15, scale = 2)
     private BigDecimal totalAmount;
 
     private String currency;
@@ -35,6 +39,22 @@ public class Invoice {
     private String originalFileName;
 
     private LocalDateTime createdAt;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public BigDecimal getSubtotal() {
+        return subtotal;
+    }
+
+    public void setSubtotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
+    }
 
     public String getVendorName() {
         return vendorName;
@@ -58,14 +78,6 @@ public class Invoice {
 
     public void setDueDate(LocalDateTime dueDate) {
         this.dueDate = dueDate;
-    }
-
-    public BigDecimal getSubTotal() {
-        return subtotal;
-    }
-
-    public void setSubTotal(BigDecimal subtotal) {
-        this.subtotal = subtotal;
     }
 
     public BigDecimal getTaxAmount() {
@@ -118,6 +130,11 @@ public class Invoice {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
     }
 
     public void setCreatedAt(LocalDateTime createdAt) {

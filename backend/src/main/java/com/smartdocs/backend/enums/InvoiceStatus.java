@@ -1,4 +1,4 @@
-package com.smartdocs.backend.status;
+package com.smartdocs.backend.enums;
 
 public enum InvoiceStatus {
     UPLOADED,

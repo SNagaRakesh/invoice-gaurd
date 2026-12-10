@@ -14,7 +14,7 @@ public class InvoiceLineItems {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "invoice_id")
-    private Invoice invoiceNumber;
+    private Invoice invoice;
 
     private String description;
 
@@ -32,12 +32,12 @@ public class InvoiceLineItems {
         this.id = id;
     }
 
-    public Invoice getInvoiceId() {
-        return invoiceNumber;
+    public Invoice getInvoice() {
+        return invoice;
     }
 
-    public void setInvoiceId(Invoice invoiceNumber) {
-        this.invoiceNumber = invoiceNumber;
+    public void setInvoice(Invoice invoice) {
+        this.invoice = invoice;
     }
 
     public String getDescription() {
