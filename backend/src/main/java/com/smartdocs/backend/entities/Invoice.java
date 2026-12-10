@@ -14,11 +14,13 @@ public class Invoice {
 
     private String vendorName;
 
+    private String invoiceNumber;
+
     private LocalDateTime invoiceDate;
 
     private LocalDateTime dueDate;
 
-    private BigDecimal subTotal;
+    private BigDecimal subtotal;
 
     private BigDecimal taxAmount;
 
@@ -33,14 +35,6 @@ public class Invoice {
     private String originalFileName;
 
     private LocalDateTime createdAt;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public String getVendorName() {
         return vendorName;
@@ -67,11 +61,11 @@ public class Invoice {
     }
 
     public BigDecimal getSubTotal() {
-        return subTotal;
+        return subtotal;
     }
 
-    public void setSubTotal(BigDecimal subTotal) {
-        this.subTotal = subTotal;
+    public void setSubTotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
     }
 
     public BigDecimal getTaxAmount() {
@@ -128,5 +122,13 @@ public class Invoice {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getInvoiceNumber() {
+        return invoiceNumber;
+    }
+
+    public void setInvoiceNumber(String invoiceNumber) {
+        this.invoiceNumber = invoiceNumber;
     }
 }

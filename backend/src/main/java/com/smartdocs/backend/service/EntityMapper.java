@@ -1,4 +1,4 @@
-package com.smartdocs.backend.services;
+package com.smartdocs.backend.service;
 
 import com.smartdocs.backend.dtos.InvoiceLineItemRequest;
 import com.smartdocs.backend.dtos.InvoiceLineItemResponse;
@@ -22,7 +22,7 @@ public class EntityMapper {
         Invoice invoice = new Invoice();
 
         invoice.setVendorName(request.vendorName());
-        invoice.setId(request.invoiceNumber());
+        invoice.setInvoiceNumber(request.invoiceNumber());
         invoice.setInvoiceDate(request.invoiceDate());
         invoice.setDueDate(request.dueDate());
         invoice.setSubTotal(request.subtotal());
@@ -74,9 +74,9 @@ public class EntityMapper {
 
 
         return new InvoiceResponse(
-                invoice.getId(),
+                invoice.getInvoiceNumber(),
                 invoice.getVendorName(),
-                invoice.getId(),
+                invoice.getInvoiceNumber(),
                 invoice.getInvoiceDate(),
                 invoice.getDueDate(),
                 invoice.getSubTotal(),

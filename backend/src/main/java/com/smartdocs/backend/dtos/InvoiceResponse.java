@@ -2,14 +2,13 @@ package com.smartdocs.backend.dtos;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.List;
 
 public record InvoiceResponse(
-        Long id,
+        String id,
 
         String vendorName,
 
-        Long invoiceNumber,
+        String invoiceNumber,
 
         LocalDateTime invoiceDate,
 

@@ -1,22 +1,19 @@
 package com.smartdocs.backend.dtos;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Digits;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
 public record InvoiceRequest(
-        @NotNull
+        @NotBlank
         @Size(max = 255)
         String vendorName,
 
         @Size(max = 100)
-        Long invoiceNumber,
+        String invoiceNumber,
 
         LocalDateTime invoiceDate,
 
