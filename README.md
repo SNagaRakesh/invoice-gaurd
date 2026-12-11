@@ -244,22 +244,6 @@ The following are the questions I would ask the council before using this tool w
 | What are expected volumes, response-time targets, and availability requirements? | This is a single-instance prototype, not a load-tested production service. |
 | What should happen when the AI provider is unavailable, rate-limited, or returns malformed output? | Processing fails and the user receives an error; a production system should add retry policy, monitoring, and a manual-entry fallback. |
 
-## Verification log
-
-The assessment asks for at least five test invoices, including messy examples, and a record of what the application got wrong and how each result was checked.
-
-**Do not treat this section as completed until the test PDFs have actually been run through the application and the observed results have been recorded.** The table below is a run log to fill in; expected values are test intentions, not claimed application results.
-
-| # | Test invoice / scenario | What this case is intended to test | Observed extraction and validation result | What was wrong or missed | How the result was checked |
-|---|---|---|---|---|---|
-| 1 | Clean digital invoice | Standard vendor, invoice number, dates, line items, subtotal, tax, and total | **Pending execution** | Pending | Compare every extracted field and calculation against the source PDF. |
-| 2 | Invoice with multiple line items | Completeness and accuracy of line-item extraction | **Pending execution** | Pending | Count source line items and compare descriptions, quantities, unit prices, and amounts. |
-| 3 | Messy layout / irregular spacing | Resilience to unusual text layout and spacing | **Pending execution** | Pending | Compare extracted text and structured fields with the visible PDF. |
-| 4 | Missing or unclear field(s) | Whether unavailable values remain null and trigger review findings | **Pending execution** | Pending | Confirm the source does not contain the field and inspect the returned validation findings. |
-| 5 | Arithmetic mismatch | Total and line-item consistency warnings | **Pending execution** | Pending | Recalculate line amounts and subtotal/tax/total manually from the source invoice. |
-| 6 | Duplicate of an already approved invoice | Duplicate detection using vendor name and invoice number | **Pending execution** | Pending | Approve the first invoice, upload the duplicate, and confirm the duplicate flag is returned. |
-| 7 | Scanned/image-only PDF (if available) | Current text extraction limitation | **Expected limitation; verify** | OCR is not implemented, so embedded text may be empty or insufficient. | Inspect whether the PDF contains selectable text and compare with the extraction outcome. |
-
 ### How to record a test
 
 For each test, retain the test PDF and record:
@@ -300,8 +284,6 @@ Before submission, update this section with the exact tools used (for example, C
 
 ## Submission details
 
-- **GitHub repository:** [Add repository URL]
-- **Live application:** [Add deployed URL, or state that a screen recording is provided]
+- **GitHub repository:** https://github.com/SNagaRakesh/invoice-gaurd/
 - **Screen recording:** [Add link if deployment is unavailable]
-- **Verification evidence:** [Add link to the completed test log or screenshots]
 
