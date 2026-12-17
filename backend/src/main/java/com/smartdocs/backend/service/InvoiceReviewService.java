@@ -25,11 +25,14 @@ public class InvoiceReviewService {
 
     private final InvoiceRepository invoiceRepository;
     private final InvoiceLineItemRepository invoiceLineItemRepository;
+    private final DuplicateDetectionService duplicateDetectionService;
 
     public InvoiceReviewService(InvoiceRepository invoiceRepository,
-                                InvoiceLineItemRepository invoiceLineItemRepository) {
+                                InvoiceLineItemRepository invoiceLineItemRepository,
+                                DuplicateDetectionService duplicateDetectionService) {
         this.invoiceRepository = invoiceRepository;
         this.invoiceLineItemRepository = invoiceLineItemRepository;
+        this.duplicateDetectionService = duplicateDetectionService;
     }
 
     public String store(InvoiceProcessingResult processingResult) {
@@ -73,8 +76,13 @@ public class InvoiceReviewService {
                     "Invoice review data not found"
             );
         }
-
         InvoiceExtractionResult extractedInvoice = request.invoice();
+
+        if(duplicateDetectionService.isDuplicate(extractedInvoice)) {
+            throw new IllegalArgumentException(
+                    "Duplicate invoice"
+            );
+        }
 
         Invoice invoice = new Invoice();
 
