@@ -149,7 +149,6 @@
   cursor: not-allowed;
 }
 
-/* Line Items */
 /* Compact Line Items */
 .line-item {
   display: grid;
