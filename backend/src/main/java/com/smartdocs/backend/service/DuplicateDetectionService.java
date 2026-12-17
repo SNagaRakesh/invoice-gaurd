@@ -28,7 +28,7 @@ public class DuplicateDetectionService {
         }
 
         return invoiceRepository.existsByVendorNameAndInvoiceNumber(
-                vendorName.trim(), invoiceNumber.trim()
+                vendorName, invoiceNumber
         );
     }
 }
