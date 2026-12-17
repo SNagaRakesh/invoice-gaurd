@@ -150,18 +150,51 @@
 }
 
 /* Line Items */
+/* Compact Line Items */
 .line-item {
-  padding: 22px;
-  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1.2fr 1.2fr;
+  gap: 16px;
+  align-items: end;
+  padding: 16px;
+  margin-bottom: 12px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .line-item h3 {
-  font-size: 16px;
-  color: #334155;
-  margin: 0 0 20px;
+  display: none;
+}
+
+.line-item .form-grid {
+  display: contents;
+}
+
+.line-item .field {
+  min-width: 0;
+}
+
+.line-item .field span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.line-item .field input {
+  padding: 10px;
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .line-item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .line-item .field:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Action Buttons */
