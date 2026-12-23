@@ -33,6 +33,11 @@ public class PdfValidator {
             throw new InvalidPdfException("File must have a valid filename.");
         }
 
+        String contentType = file.getContentType();
+        if (contentType != null && !contentType.equalsIgnoreCase("application/pdf")) {
+            throw new InvalidPdfException("Uploaded file is not PDF, only pdf files are supported.");
+        }
+
         if (!fileName.toLowerCase(Locale.ROOT).endsWith(".pdf")) {
             throw new InvalidPdfException("only pdf files are supported.");
         }
